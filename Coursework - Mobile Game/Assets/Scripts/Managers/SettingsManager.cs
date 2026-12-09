@@ -12,6 +12,7 @@ public class SettingsManager : MonoBehaviour
     [SerializeField] GameObject SwipeRoll;
     [SerializeField] GameObject Dice;
 
+    public bool HapticEnabled;
     public bool SwipeRollEnabled; 
 
     [SerializeField] AudioMixer AudioMixer; 
@@ -19,9 +20,18 @@ public class SettingsManager : MonoBehaviour
     [SerializeField] HapticManager HapticManager;
     [SerializeField] RollManager RollManager;
 
+    // Load Saved settings from data
     void Start()
     {
-        SwipeRollEnabled = SwipeRoll.GetComponent<UnityEngine.UI.Toggle>().isOn; 
+        SwipeRollEnabled = SaveManager.Data.IsSwipeToRollEnabled;
+        HapticEnabled = SaveManager.Data.IsHapticEnabled;
+
+        HapticManager.SetHaptics(HapticEnabled);
+
+        SwipeRoll.GetComponent<UnityEngine.UI.Toggle>().isOn = SwipeRollEnabled;
+        HapticFeedback.GetComponent<UnityEngine.UI.Toggle>().isOn = HapticEnabled;
+
+        RollInputScript.UpdateSwipeStatus();
     }
 
     public void OpenSettings()
@@ -52,13 +62,20 @@ public class SettingsManager : MonoBehaviour
 
     public void SetHapticFeedback()
     {
-        HapticManager.SetHaptics(!HapticManager.HapticsEnabled);
+        HapticEnabled = HapticFeedback.GetComponent<UnityEngine.UI.Toggle>().isOn;
+
+        HapticManager.SetHaptics(HapticEnabled);
+
+        SaveManager.Change(data => data.IsHapticEnabled = HapticEnabled);
     }
 
     public void SetSwipeRoll()
     {
         SwipeRollEnabled = SwipeRoll.GetComponent<UnityEngine.UI.Toggle>().isOn; 
+
         RollInputScript.UpdateSwipeStatus(); 
+
+        SaveManager.Change(data => data.IsSwipeToRollEnabled = SwipeRollEnabled);
     }
 }
 
