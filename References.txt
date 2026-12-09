@@ -37,3 +37,10 @@ Useage - Assisted me in creating a scrollable UI list to contain upgrade buttons
 SaveManager Script:
 
 Used the Lab 7 script for creating a save and load system.
+
+
+
+README: 
+Used chatgpt for assistance in writing the README document.
+Link: https://chatgpt.com/
+Reason for use: Allowed me to layout my information in the correct way for a github README project.
