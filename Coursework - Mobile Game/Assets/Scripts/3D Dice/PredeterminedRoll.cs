@@ -24,6 +24,7 @@ public class PredeterminedRoll : MonoBehaviour
             float TwinSixRoll = Random.Range(0, 100);
             if (TwinSixRoll <= RoundUpgradeManager.TwinSixPercentage)
             {
+                Debug.Log("TwinSix Rolled");
                 Outcome = 12;
             }
         }
@@ -33,6 +34,7 @@ public class PredeterminedRoll : MonoBehaviour
             float TipOverRoll = Random.Range(0, 100);
             if (TipOverRoll <= RoundUpgradeManager.TipOverPercentage)
             {
+                Debug.Log("TipOver Rolled");
                 Outcome = 6;
             }
         }
