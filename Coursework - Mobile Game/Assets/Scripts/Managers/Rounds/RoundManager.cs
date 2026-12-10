@@ -123,7 +123,7 @@ public class RoundManager : MonoBehaviour
 
     public void AddRolls()
     {
-        RollsUsed -= 2;
+        RollsRemaining += 2;
         RollsUI.text = RollsRemaining.ToString();
     }
 
