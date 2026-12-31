@@ -94,8 +94,8 @@ public class ExpandableShop : MonoBehaviour
         float ParentHeight = ParentRect.rect.height;
         float ShopHeight = RectTransform.rect.height;
 
-        float ClosedVisibleHeight = ParentHeight * 0.14f;
-        float OpenVisibleHeight = ParentHeight * 0.75f;
+        float ClosedVisibleHeight = ParentHeight * -0.3f;
+        float OpenVisibleHeight = ParentHeight * 0.3f;
 
         float AnchorOffset = (ShopHeight - ParentHeight) / 2;
 

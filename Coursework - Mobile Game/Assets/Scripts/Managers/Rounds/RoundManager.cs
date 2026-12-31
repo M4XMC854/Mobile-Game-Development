@@ -17,6 +17,7 @@ public class RoundManager : MonoBehaviour
     [SerializeField] RoundUpgradeManager RoundUpgradeManager;
     [SerializeField] TierUpgradeManager TierUpgradeManager;
     [SerializeField] CoinsManager CoinsManager;
+    [SerializeField] DotsManager DotsManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
