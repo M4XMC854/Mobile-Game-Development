@@ -1,4 +1,6 @@
 using System.Collections;
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ExpandableShop : MonoBehaviour
@@ -12,12 +14,25 @@ public class ExpandableShop : MonoBehaviour
     float EndTime; 
     bool IsOpen = false; 
     [SerializeField] GameObject Dice; 
-    [SerializeField] RollManager RollManager; 
+    [SerializeField] RollManager RollManager;
+
+    bool RoundUpgradeOpen = false;
+    bool TierUpgradeOpen = false;
+    bool DiceOpen = false;
+
+    [SerializeField] GameObject RoundUpgradeList;
+    [SerializeField] GameObject TierUpgradeList;
+    [SerializeField] GameObject DiceList;
 
 
     void Awake()
     {
         RectTransform = GetComponent<RectTransform>();
+        CalculatePositions();
+
+        RoundUpgradeList.SetActive(RoundUpgradeOpen);
+        TierUpgradeList.SetActive(TierUpgradeOpen);
+        DiceList.SetActive(DiceOpen);
         LastKeyFrame();
     }
 
@@ -100,6 +115,41 @@ public class ExpandableShop : MonoBehaviour
             }
         }
         EndTime = MaxTime; 
+    }
+
+
+    // These three functions allow me to toggle between the shop lists when the player clicks on the shop buttons
+    public void RoundUpgradeActive()
+    {
+        RoundUpgradeOpen = true;
+        TierUpgradeOpen = false;
+        DiceOpen = false;
+
+        RoundUpgradeList.SetActive(RoundUpgradeOpen);
+        TierUpgradeList.SetActive(TierUpgradeOpen);
+        DiceList.SetActive(DiceOpen);
+    }
+
+    public void TierUpgradeActive()
+    {
+        RoundUpgradeOpen = false;
+        TierUpgradeOpen = true;
+        DiceOpen = false;
+
+        RoundUpgradeList.SetActive(RoundUpgradeOpen);
+        TierUpgradeList.SetActive(TierUpgradeOpen);
+        DiceList.SetActive(DiceOpen);
+    }
+
+    public void DiceActive()
+    {
+        RoundUpgradeOpen = false;
+        TierUpgradeOpen = false;
+        DiceOpen = true;
+
+        RoundUpgradeList.SetActive(RoundUpgradeOpen);
+        TierUpgradeList.SetActive(TierUpgradeOpen);
+        DiceList.SetActive(DiceOpen);
     }
 
 }

@@ -15,7 +15,8 @@ public class RoundManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI SixesUI;
     [SerializeField] TextMeshProUGUI TierRoundText;
     [SerializeField] RoundUpgradeManager RoundUpgradeManager;
-    [SerializeField] DotsManager DotsManager;
+    [SerializeField] TierUpgradeManager TierUpgradeManager;
+    [SerializeField] CoinsManager CoinsManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -57,6 +58,7 @@ public class RoundManager : MonoBehaviour
 
     }
 
+    // This script takes the predetermined roll and calculates everything the round needs such as how many rolls left, how many sixes theyve rolled and if it should be a new round or not!
     void FirstRound()
     {
         SixesRolled = 0;
@@ -99,6 +101,8 @@ public class RoundManager : MonoBehaviour
 
         if (SixesRolled >= CurrentRound.TargetSixes)
         {
+            CoinsManager.AddCoins(CurrentRound.CoinsRewarded);
+
             CurrentRoundIndex++;
 
             SaveManager.Change(data => { data.CurrentRoundIndex = CurrentRoundIndex; data.CurrentTierIndex = CurrentTierIndex; });
@@ -127,6 +131,7 @@ public class RoundManager : MonoBehaviour
         RollsUI.text = RollsRemaining.ToString();
     }
 
+ 
     public void UpdateRollsText()
     {
         RollsUI.text = RollsRemaining.ToString();
