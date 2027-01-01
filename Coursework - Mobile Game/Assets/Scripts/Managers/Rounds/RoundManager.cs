@@ -9,7 +9,6 @@ public class RoundManager : MonoBehaviour
     public int CurrentRoundIndex = 0;
     public int CurrentTierIndex = 0;
     public int SixesRolled;
-    public int RollsUsed;
     public int RollsRemaining;
     [SerializeField] TextMeshProUGUI RollsUI;
     [SerializeField] TextMeshProUGUI SixesUI;
@@ -19,6 +18,10 @@ public class RoundManager : MonoBehaviour
     [SerializeField] CoinsManager CoinsManager;
     [SerializeField] DotsManager DotsManager;
 
+    int StartingDots = 0;
+    int AdditionalRollsPurchased = 0;
+    int GoldIncreasePercentage = 0;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -26,35 +29,43 @@ public class RoundManager : MonoBehaviour
         CurrentTierIndex = SaveManager.Data.CurrentTierIndex;
 
         SixesRolled = SaveManager.Data.TotalSixes;
-        RollsUsed = SaveManager.Data.CurrentRolls;
+        RollsRemaining = SaveManager.Data.RollsRemaining;
 
         CurrentRound = Tier1Rounds[CurrentRoundIndex];
 
-        if (CurrentRoundIndex == 0 && CurrentTierIndex == 0 && RollsUsed == 0)
+        if (CurrentRoundIndex == 0 && CurrentTierIndex == 0 && RollsRemaining == 0)
         {
             FirstRound();
         }
         else
         {
-            RollsRemaining = CurrentRound.MaxRolls - RollsUsed;
             TierRoundText.text = $"Tier {CurrentTierIndex + 1} Round {CurrentRoundIndex + 1}";
             RollsUI.text = RollsRemaining.ToString();
             Update6Text();
         }
+
+        AdditionalRollsPurchased = TierUpgradeManager.AdditionalRollBudget;
+        GoldIncreasePercentage = TierUpgradeManager.GoldIncreasePercentage;
     }
 
-    void NewRound()
+    void NewRound(bool Victory)
     {
         SixesRolled = 0;
-        RollsUsed = 0;
         RollsRemaining = CurrentRound.MaxRolls;
+        RollsRemaining += AdditionalRollsPurchased;
 
-        SaveManager.Change(data => { data.TotalSixes = SixesRolled; data.CurrentRolls = RollsUsed;});
+        if (Victory == false)
+        {
+            StartingDots = RoundUpgradeManager.DotsSpent;
+        }
+
+        SaveManager.Change(data => { data.TotalSixes = SixesRolled; data.RollsRemaining = RollsRemaining;});
 
         TierRoundText.text = $"Tier {CurrentTierIndex + 1} Round {CurrentRoundIndex + 1}";
 
         RollsUI.text = RollsRemaining.ToString();
         Update6Text();
+        DotsManager.StartingDots(StartingDots);
         RoundUpgradeManager.ResetUpgrades();
 
     }
@@ -63,8 +74,7 @@ public class RoundManager : MonoBehaviour
     void FirstRound()
     {
         SixesRolled = 0;
-        RollsUsed = 0;
-        SaveManager.Change(data => { data.TotalSixes = SixesRolled; data.CurrentRolls = RollsUsed; });
+        SaveManager.Change(data => { data.TotalSixes = SixesRolled; data.RollsRemaining = RollsRemaining; });
 
         RollsRemaining = CurrentRound.MaxRolls;
         TierRoundText.text = $"Tier {CurrentTierIndex + 1} Round {CurrentRoundIndex + 1}";
@@ -75,16 +85,15 @@ public class RoundManager : MonoBehaviour
 
     public void ProcessRoll(int Result)
     {
-        if (RollsUsed == CurrentRound.MaxRolls)
+        if (RollsRemaining == 0)
         {
-            NewRound();
+            NewRound(false);
             DotsManager.ResetDots();
             return;
         }
 
-        RollsUsed++;
-        SaveManager.Change(data => { data.CurrentRolls = RollsUsed;});
         RollsRemaining--;
+        SaveManager.Change(data => { data.RollsRemaining = RollsRemaining;});
 
         if (Result == 6)
         {
@@ -102,7 +111,9 @@ public class RoundManager : MonoBehaviour
 
         if (SixesRolled >= CurrentRound.TargetSixes)
         {
-            CoinsManager.AddCoins(CurrentRound.CoinsRewarded);
+            GoldIncreasePercentage = TierUpgradeManager.GoldIncreasePercentage;
+
+            CoinsManager.AddCoins((CurrentRound.CoinsRewarded * (100 + GoldIncreasePercentage)) / 100);
 
             CurrentRoundIndex++;
 
@@ -115,7 +126,7 @@ public class RoundManager : MonoBehaviour
             }
 
             CurrentRound = Tier1Rounds[CurrentRoundIndex];
-            NewRound();
+            NewRound(true);
             DotsManager.ResetDots();
         }
         

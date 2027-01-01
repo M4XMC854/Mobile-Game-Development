@@ -27,7 +27,8 @@ public class GameSaveData
     public int Dots = 0; 
     public int Coins = 0;
     public int TotalSixes = 0; 
-    public int CurrentRolls = 0; 
+    public int RollsRemaining = 0;
+    public int DotsSpent = 0;
 
     // Upgrades
     public List<UpgradeSaveData> Upgrades = new List<UpgradeSaveData>();

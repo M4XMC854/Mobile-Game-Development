@@ -12,6 +12,7 @@ public class RollManager : MonoBehaviour
     [SerializeField] AnimationClip[] RollAnimations;
     [SerializeField] PredeterminedRoll PredeterminedRoll;
     [SerializeField] RoundManager RoundManager;
+    [SerializeField] TierUpgradeManager TierUpgradeManager;
 
     AnimationClip SelectedAnimation;
 
@@ -19,6 +20,7 @@ public class RollManager : MonoBehaviour
     Vector3 StartRotation = new Vector3(270, 0, 0); 
     public bool isRolling = false;
     int Outcome;
+    public float AnimationSpeed = 1f;
 
     private void Awake()
     {
@@ -26,6 +28,11 @@ public class RollManager : MonoBehaviour
         Dice.transform.localEulerAngles = StartRotation;
 
         Dice.GetComponent<Animator>().enabled = false;
+        AnimationSpeed = (1f + (TierUpgradeManager.RollSpeedPercentage / 100f));
+        if (AnimationSpeed == 0.0f)
+        {
+            AnimationSpeed = 1f;
+        }
     }
 
 
@@ -77,10 +84,19 @@ public class RollManager : MonoBehaviour
 
         Animator DiceAnimator = Dice.GetComponent<Animator>(); 
 
-        Dice.GetComponent<Animator>().enabled = true; 
+        Dice.GetComponent<Animator>().enabled = true;
+
+        AnimationSpeed = (1f + (TierUpgradeManager.RollSpeedPercentage / 100f));
+        if (AnimationSpeed == 0.0f)
+        {
+            AnimationSpeed = 1f;
+        }
+
+        Dice.GetComponent<Animator>().speed = AnimationSpeed;
+
         DiceAnimator.Play(SelectedAnimation.name, 0, 0f);
 
-        StartCoroutine(WaitToReset(SelectedAnimation.length));
+        StartCoroutine(WaitToReset(SelectedAnimation.length / AnimationSpeed));
     }
 
 

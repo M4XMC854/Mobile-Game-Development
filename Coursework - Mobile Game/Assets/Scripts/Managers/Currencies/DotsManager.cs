@@ -27,12 +27,21 @@ public class DotsManager : MonoBehaviour
         SaveManager.Change(data => data.Dots = DotsRounded);
     }
 
+    public void StartingDots(int Num)
+    {
+        Dots = Dots + Num;
+        DotsRounded = Mathf.RoundToInt(Dots);
+        SaveManager.Change(data => data.Dots = DotsRounded);
+        DisplayDots();
+    }
+
     public void SubtractDots(int Num)
     {
         Dots = Dots - Num;
         DotsRounded = Mathf.RoundToInt(Dots);
 
         SaveManager.Change(data => data.Dots = DotsRounded);
+        DisplayDots();
     }
 
     public void DisplayDots()

@@ -15,7 +15,7 @@ public class ResetGame : MonoBehaviour
             data.CurrentTierIndex = 0;
             data.Dots = 0;
             data.TotalSixes = 0;
-            data.CurrentRolls = 0;
+            data.RollsRemaining = 0;
             foreach (var upgrade in data.Upgrades)
             {
                 upgrade.UpgradeLevel = 1;

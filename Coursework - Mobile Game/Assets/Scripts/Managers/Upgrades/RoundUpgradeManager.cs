@@ -1,4 +1,5 @@
 using TMPro;
+using UnityEditor.Overlays;
 using UnityEngine;
 
 
@@ -69,6 +70,8 @@ public class RoundUpgradeManager : MonoBehaviour
     float DotsBoostCostMultiplier = 1.22f;
     public TextMeshProUGUI DotsBoostCostUI;
     public int DotsBoostLevel = 1;
+
+    public int DotsSpent = 0;
 
     private void Awake()
     {
@@ -166,6 +169,9 @@ public class RoundUpgradeManager : MonoBehaviour
                     DotsManager.DotMultiplier = DotsBoostMultiplier;
 
                     break;
+                case "Dots Spent":
+                    DotsSpent = SaveManager.Data.DotsSpent;
+                    break;
             }
         }
         SixChance = 100f / 6f * WeightedDotsMultiplier;
@@ -181,6 +187,9 @@ public class RoundUpgradeManager : MonoBehaviour
 
             DotsManager.SubtractDots(Mathf.RoundToInt(WeightedDotsCost));
             DotsManager.DisplayDots();
+
+            DotsSpent += Mathf.RoundToInt(WeightedDotsCost);
+            SaveManager.Change(data => { data.DotsSpent = DotsSpent; });
 
             WeightedDotsCost = Mathf.RoundToInt(WeightedDotsCost * WeightedDotsCostMultiplier);
             WeightedDotsLevel++;    
@@ -205,6 +214,9 @@ public class RoundUpgradeManager : MonoBehaviour
 
             DotsManager.SubtractDots(Mathf.RoundToInt(SpareRollsCost));
             DotsManager.DisplayDots();
+
+            DotsSpent += Mathf.RoundToInt(SpareRollsCost);
+            SaveManager.Change(data => { data.DotsSpent = DotsSpent; });
 
             SpareRollsCost = Mathf.RoundToInt(SpareRollsCost * SpareRollsCostMultiplier);
             RoundManager.AddRolls();
@@ -231,6 +243,9 @@ public class RoundUpgradeManager : MonoBehaviour
             DotsManager.SubtractDots(Mathf.RoundToInt(TipOverCost));
             DotsManager.DisplayDots();
 
+            DotsSpent += Mathf.RoundToInt(TipOverCost);
+            SaveManager.Change(data => { data.DotsSpent = DotsSpent; });
+
             TipOverCost = Mathf.RoundToInt(TipOverCost * TipOverCostMultiplier);
             TipOverLevel++;
             UpdateUpgradeUI();
@@ -254,6 +269,9 @@ public class RoundUpgradeManager : MonoBehaviour
 
             DotsManager.SubtractDots(Mathf.RoundToInt(TwinSixCost));
             DotsManager.DisplayDots();
+
+            DotsSpent += Mathf.RoundToInt(TwinSixCost);
+            SaveManager.Change(data => { data.DotsSpent = DotsSpent; });
 
             TwinSixCost = Mathf.RoundToInt(TwinSixCost * TwinSixCostMultiplier);
             TwinSixLevel++;
@@ -279,6 +297,9 @@ public class RoundUpgradeManager : MonoBehaviour
 
             DotsManager.SubtractDots(Mathf.RoundToInt(DotsBoostCost));
             DotsManager.DisplayDots();
+
+            DotsSpent += Mathf.RoundToInt(DotsBoostCost);
+            SaveManager.Change(data => { data.DotsSpent = DotsSpent; });
 
             DotsBoostCost = Mathf.RoundToInt(DotsBoostCost * DotsBoostCostMultiplier);
             DotsBoostLevel++;
@@ -316,6 +337,8 @@ public class RoundUpgradeManager : MonoBehaviour
         TipOverLevel = 1;
         TwinSixLevel = 1;
         DotsBoostLevel = 1;
+
+        DotsSpent = 0;
 
         SaveManager.Change(data =>
         {
